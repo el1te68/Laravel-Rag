@@ -29,8 +29,8 @@ collection = db.get_collection(
 )
 
 
-def ask(question):
-
+# هیستوری را بعدا اضافه کردم، در نسخه اولیه وجود نداشت!
+def ask(question, history):
     embedding_response = (
         client.embeddings.create(
             model="text-embedding-nomic-embed-text-v1.5",
@@ -53,26 +53,43 @@ def ask(question):
         results["documents"][0]
     )
 
+    conversation = "\n".join(
+    [
+        f"{m['role']}: {m['content']}"
+        for m in history
+    ]
+)
+
     prompt = f"""
+
 You are a Laravel documentation assistant.
 
-Answer ONLY using the provided context.
+Use the context and conversation history.
+
+Answer ONLY using the context.
 
 If the answer is not found,
 say "I don't know".
+
+Conversation:
+
+{conversation}
+
 
 Context:
 
 {context}
 
+
 Question:
 
 {question}
+
 """
 
     response = (
         client.chat.completions.create(
-            model="gemma-3-4b-it",  # اسم واقعی مدل خودت
+            model="gemma-3-4b-it",
             messages=[
                 {
                     "role": "user",

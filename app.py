@@ -8,38 +8,67 @@ st.set_page_config(
     page_icon="🤖"
 )
 
+
 st.title(
     "🤖 Laravel Documentation Assistant"
 )
 
-st.write(
-    "Ask questions about Laravel documentation."
-)
+
+# ------------------
+# Memory
+# ------------------
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
 
 
-question = st.text_input(
-    "Your Question"
-)
+for message in st.session_state.messages:
 
-
-if st.button(
-    "Ask"
-):
-
-    if question:
-
-        with st.spinner(
-            "Thinking..."
-        ):
-
-            answer = ask(
-                question
-            )
-
-        st.markdown(
-            "### Answer"
-        )
-
+    with st.chat_message(
+        message["role"]
+    ):
         st.write(
-            answer
+            message["content"]
         )
+
+
+question = st.chat_input(
+    "Ask Laravel..."
+)
+
+
+if question:
+
+
+    st.session_state.messages.append(
+        {
+            "role":"user",
+            "content":question
+        }
+    )
+
+
+    with st.chat_message(
+        "user"
+    ):
+        st.write(question)
+
+
+    answer = ask(
+        question,
+        st.session_state.messages
+    )
+
+
+    st.session_state.messages.append(
+        {
+            "role":"assistant",
+            "content":answer
+        }
+    )
+
+
+    with st.chat_message(
+        "assistant"
+    ):
+        st.write(answer)
