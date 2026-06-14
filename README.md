@@ -28,7 +28,7 @@ Laravel Docs → Crawl → Chunk → Embed → ChromaDB → RAG → Streamlit UI
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/your-username/laravel-rag.git
+git clone https://github.com/el1te68/Laravel-Rag.git
 cd laravel-rag
 
 # 2. Install dependencies
@@ -49,7 +49,7 @@ python crawler/crawl.py
 python embedding/chunk.py
 
 # Step 3 — Build the vector database
-python build_db.py
+python vectorstore/build_db.py
 
 # Step 4 — Launch the chat UI
 streamlit run app.py
