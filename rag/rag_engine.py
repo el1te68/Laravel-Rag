@@ -46,7 +46,7 @@ def ask(question, history):
 
     results = collection.query(
         query_embeddings=[query_embedding],
-        n_results=5
+        n_results=10
     )
 
     context = "\n\n".join(
@@ -96,7 +96,7 @@ Question:
                     "content": prompt
                 }
             ],
-            temperature=0
+            temperature=0.1
         )
     )
 
